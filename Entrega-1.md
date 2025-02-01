@@ -1,3 +1,9 @@
+Big Picture
+
+![BigPicture](https://github.com/user-attachments/assets/22708f85-fa38-4727-8cc9-11c417297024)
+
+
 ContextMap generado desde ContextMapper
 
-![](vscode-remote://ssh-remote%2B7b22686f73744e616d65223a22636f6e746578746d617070652d77656269646564656d6f2d3877786a6237393579706f2e7673732e676974706f642e696f222c2275736572223a22636f6e746578746d617070652d77656269646564656d6f2d3877786a6237393579706f227d/workspace/web-ide-demo/src-gen/salud-tech_ContextMap.png)
+
+![salud-tech_ContextMap](https://github.com/user-attachments/assets/fd15e88f-4ef2-4404-9235-f2c2cc2ffca0)
