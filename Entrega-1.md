@@ -1,6 +1,6 @@
 Big Picture
 
-![BigPicture](https://github.com/user-attachments/assets/22708f85-fa38-4727-8cc9-11c417297024)
+![BigPicture - Frame 1](https://github.com/user-attachments/assets/a8dc5061-75bc-47a1-956b-47832ce9766f)
 
 
 ContextMap generado desde ContextMapper
