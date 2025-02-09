@@ -62,20 +62,13 @@ La agregación de Imagen se extiende a través de múltiples contextos, pero est
 Debe considerarse el uso de la agregación de imágenes y utilizarla solo cuando sea necesario. Por ejemplo, si se realiza una consulta basada en factores presentes en los metadatos, es recomendable filtrar utilizando el objeto valor en lugar de la agregación completa y en este caso la agregación sólo se emplea al momento de exportar los datos.
 
 # Requerimientos de calidad prioritarios
-## Seguridad
-La expansión a EE.UU. requiere el cumplimiento de la ley HIPAA, la cual impone estrictos requerimientos de seguridad y privacidad de datos médicos. Se debe proteger el sistema contra ataques cibernéticos, accesos no autorizados y fugas de información, minimizando vulnerabilidades en almacenamiento y transmisión de datos. Al final la seguridad debe implementarse en todas las capas del sistema, desde la ingestión de datos hasta su procesamiento y visualización.
-- Se debe garantizar que bajo operación normal, únicamente los usuarios y sistemas autorizados pueden acceder a la información el 100 % de las veces.
 
-## Escalabilidad
-Se proyecta un crecimiento significativo al atender hasta un 5% de los 600 mil centros de salud en EE.UU., lo que implica manejar grandes volúmenes de datos. Es fundamental que la infraestructura pueda adaptarse sin degradar el rendimiento y teniendo en cuenta los retos que involucra cada país.
-- Se debe garantizar que en operación normal, el sistema puede procesar la ingestión de la información de hasta 100 centros médicos de forma paralela en un periodo de 24 horas.
 
-## Disponibilidad
-l sistema debe estar disponible 24/7 para procesar y presentar datos médicos de manera confiable, minimizando interrupciones en la prestación del servicio basado en la automatización que es clave para eliminar procesos manuales en la ingestión, anonimización y presentación de datos, asegurando continuidad operativa
-Dado que se espera manejar datos de hasta 30,000 centros de salud en EE.UU. (5% del TAM), se necesita una arquitectura altamente disponible que soporte el crecimiento exponencial y garantice acceso sin fallas.
-- Se debe garantizar que dada la operación normal del sistema, se tiene una disponibilidad (SLA) del 99.8% anual, para los servicio de ingestión y acceso a datos.
-
-![image](https://github.com/user-attachments/assets/338b2f02-6927-4836-98d3-5d7e9400a1c8)
+Atributo de calidad | Prioridad | Justificación
+-- | -- | --
+Seguridad| H | La expansión a EE.UU. requiere el cumplimiento de la ley HIPAA, la cual impone estrictos requerimientos de seguridad y privacidad de datos médicos. Se debe proteger el sistema contra ataques cibernéticos, accesos no autorizados y fugas de información, minimizando vulnerabilidades en almacenamiento y transmisión de datos. Al final la seguridad debe implementarse en todas las capas del sistema, desde la ingestión de datos hasta su procesamiento y visualización. - Se debe garantizar que bajo operación normal, únicamente los usuarios y sistemas autorizados pueden acceder a la información el 100 % de las veces.
+Escalabilidad| H/M | Se proyecta un crecimiento significativo al atender hasta un 5% de los 600 mil centros de salud en EE.UU., lo que implica manejar grandes volúmenes de datos. Es fundamental que la infraestructura pueda adaptarse sin degradar el rendimiento y teniendo en cuenta los retos que involucra cada país. - Se debe garantizar que en operación normal, el sistema puede procesar la ingestión de la información de hasta 100 centros médicos de forma paralela en un periodo de 24 horas.
+Disponibilidad| H/M | El sistema debe estar disponible 24/7 para procesar y presentar datos médicos de manera confiable, minimizando interrupciones en la prestación del servicio basado en la automatización que es clave para eliminar procesos manuales en la ingestión, anonimización y presentación de datos, asegurando continuidad operativa. Dado que se espera manejar datos de hasta 30,000 centros de salud en EE.UU. (5% del TAM), se necesita una arquitectura altamente disponible que soporte el crecimiento exponencial y garantice acceso sin fallas. - Se debe garantizar que dada la operación normal del sistema, se tiene una disponibilidad (SLA) del 99.8% anual, para los servicio de ingestión y acceso a datos..
 
 
 
