@@ -14,6 +14,7 @@ Para garantizar que el sistema cumpla con las normas locales sin afectar su núc
 - Los event brokers garantizan que los sistemas sean escalables y desacoplados Entre Gestión de Proveedores y Atribución juega un papel clave en la sincronización y automatización de pagos. Actúa como un mediador que captura eventos generados por el uso de datos  Entre Ingestión y Procesado, evitan la sobrecarga del sistema, asegurando que ningún dato se pierda y permitiendo balancear la carga. Finalmente, entre Almacenamiento y Acceso a Datos, optimizan el rendimiento, mejoran la seguridad y facilitan auditoría y control de acceso.
 
 - **Puntos de sensibilidad**:
+
 La implementación de sidecars en servicios críticos introduce una capa adicional de seguridad, escalabilidad y observabilidad. Sin embargo, su correcta configuración y mantenimiento es clave, ya que una mala gestión podría generar latencias innecesarias o cuellos de botella en el procesamiento de datos.
 
 La integración de event brokers mejora el desacoplamiento y la escalabilidad, pero también introduce nuevos desafíos en términos de monitoreo y confiabilidad.
@@ -21,6 +22,7 @@ La adaptación del sistema a regulaciones locales sin modificar su núcleo es un
 La segmentación del sistema en tres etapas principales (Ingestión/Anonimización, Procesamiento y Distribución) ayuda a organizar las funcionalidades clave, pero también puede generar complejidad en la gestión de la latencia y el flujo de datos si no se implementan mecanismos de control adecuados.
 
 - **Puntos de tradeoff:**
+
 El uso de sidecars permite desacoplar responsabilidades clave sin modificar el core del sistema, pero a su vez incrementa la cantidad de componentes a gestionar. Esto puede aumentar la carga operativa y la dificultad en la depuración de errores.
 Los event brokers garantizan un sistema escalable y desacoplado, pero introducen latencia adicional en la comunicación entre servicios. 
 La implementación de sidecars para control de acceso, auditoría y filtrado de datos médicos mejora la seguridad del sistema, pero puede incrementar el consumo de recursos y requerir una infraestructura más robusta para mantener un rendimiento óptimo.
