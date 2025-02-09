@@ -75,6 +75,7 @@ l sistema debe estar disponible 24/7 para procesar y presentar datos médicos de
 Dado que se espera manejar datos de hasta 30,000 centros de salud en EE.UU. (5% del TAM), se necesita una arquitectura altamente disponible que soporte el crecimiento exponencial y garantice acceso sin fallas.
 - Se debe garantizar que dada la operación normal del sistema, se tiene una disponibilidad (SLA) del 99.8% anual, para los servicio de ingestión y acceso a datos.
 
+![image](https://github.com/user-attachments/assets/338b2f02-6927-4836-98d3-5d7e9400a1c8)
 
 
 
