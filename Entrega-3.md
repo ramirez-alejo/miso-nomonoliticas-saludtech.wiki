@@ -4,10 +4,8 @@
 
 ###  1. Atributos de calidad definidos en la entrega 2: 
 
-- Seguridad 
-
 - Escalabilidad 
-
+- Seguridad 
 - Disponibilidad 
 
 ### 2. Definición de los 3 escenarios de calidad para cada atributo de calidad 
