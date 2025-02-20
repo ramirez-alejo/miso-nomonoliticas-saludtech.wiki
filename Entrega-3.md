@@ -185,6 +185,25 @@ El uso de un protocolo de comunicación seguro permite rechazar las peticiones m
 - *Diagrama*:  
 
 
+| Escenario #: 9 | Fallo en la base de datos procesados y continuidad del servicio |
+|----------------|----------------------------------------------------------------|
+| Fuente | Falla en la base de datos principal por caída del servidor o corrupción de datos |
+| Estímulo | La base de datos ya procesados deja de responder o se vuelve inaccesible |
+| Ambiente | Producción, en operación normal con múltiples solicitudes concurrentes |
+| Artefacto | Base de datos para los datos ya procesados |
+| Respuesta | El sistema conmuta automáticamente a una réplica secundaria modo lectura/escritura, asegurando continuidad del servicio |
+| Medida de la respuesta | Tiempo de conmutación menor a 15 segundos |
+
+| Decisión arquitectural | Punto de Sensibilidad | Trade-off | Riesgo |
+|------------------------|-----------------------|-----------|--------|
+| Replicación en tiempo real de la base de datos | Sincronización continua entre instancias | Aumento del uso de recursos y complejidad en la gestión | Posible inconsistencia de datos en eventos de conmutación inesperados |
+| Mecanismo de failover automático con detección de fallos | Minimizar tiempo de inactividad | Requiere monitoreo constante para evitar activaciones innecesarias | Conmutación accidental si hay falsos positivos en la detección de fallos |
+| Uso de caché distribuida para reducir carga en la base de datos | Mejorar disponibilidad ante fallas transitorias | Datos en caché pueden no estar actualizados en tiempo real | Necesidad de definir estrategias adecuadas de invalidación |
+
+### *Rationale*  
+La continuidad de los servicios de salud depende de la disponibilidad ininterrumpida de la base de datos, ya que almacena información crítica de pacientes. Implementar estrategias de replicación, *failover* automático y caché distribuida permite garantizar un tiempo de conmutación mínimo, evitando interrupciones en la atención médica. Estas prácticas aseguran que los profesionales de la salud puedan acceder a la información cuando la necesiten, minimizando riesgos operacionales en entornos de misión crítica.  
+
+### *Diagrama*  
 
 
 
