@@ -200,10 +200,9 @@ El uso de un protocolo de comunicación seguro permite rechazar las peticiones m
 | Mecanismo de failover automático con detección de fallos | Minimizar tiempo de inactividad | Requiere monitoreo constante para evitar activaciones innecesarias | Conmutación accidental si hay falsos positivos en la detección de fallos |
 | Uso de caché distribuida para reducir carga en la base de datos | Mejorar disponibilidad ante fallas transitorias | Datos en caché pueden no estar actualizados en tiempo real | Necesidad de definir estrategias adecuadas de invalidación |
 
-### *Rationale*  
-La continuidad de los servicios de salud depende de la disponibilidad ininterrumpida de la base de datos, ya que almacena información crítica de pacientes. Implementar estrategias de replicación, *failover* automático y caché distribuida permite garantizar un tiempo de conmutación mínimo, evitando interrupciones en la atención médica. Estas prácticas aseguran que los profesionales de la salud puedan acceder a la información cuando la necesiten, minimizando riesgos operacionales en entornos de misión crítica.  
+- *Justificación*:  La continuidad de los servicios de salud depende de la disponibilidad ininterrumpida de la base de datos, ya que almacena información crítica de pacientes. Implementar estrategias de replicación, *failover* automático y caché distribuida permite garantizar un tiempo de conmutación mínimo, evitando interrupciones en la atención médica. Estas prácticas aseguran que los profesionales de la salud puedan acceder a la información cuando la necesiten, minimizando riesgos operacionales en entornos de misión crítica.  
 
-### *Diagrama*  
+- *Diagrama*:  
 
 
 
