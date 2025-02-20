@@ -185,10 +185,10 @@ El uso de un protocolo de comunicación seguro permite rechazar las peticiones m
 - *Diagrama*:  
 
 
-| Escenario #: 9 | Fallo en la base de datos procesados y continuidad del servicio |
+| Escenario #: 9 | Fallo en la base de datos con información ya procesados y continuidad del servicio |
 |----------------|----------------------------------------------------------------|
-| Fuente | Falla en la base de datos principal por caída del servidor o corrupción de datos |
-| Estímulo | La base de datos ya procesados deja de responder o se vuelve inaccesible |
+| Fuente | Falla en la base de datos con información ya procesados por caída del servidor o corrupción de datos |
+| Estímulo | La base de datos deja de responder o se vuelve inaccesible |
 | Ambiente | Producción, en operación normal con múltiples solicitudes concurrentes |
 | Artefacto | Base de datos para los datos ya procesados |
 | Respuesta | El sistema conmuta automáticamente a una réplica secundaria modo lectura/escritura, asegurando continuidad del servicio |
