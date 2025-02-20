@@ -143,3 +143,32 @@ El uso de un sidecar de seguridad con logica para validar las peticiones permite
 
 - *Racionale*:
 El uso de un protocolo de comunicación seguro permite rechazar las peticiones maliciosas y registrar el evento para auditoría, admitir datos manipulados ni comprometer la base de datos. Por ejemplo un proveedor podria intentar manipular los datos de otros proveedores para simular que le pertenecen y asi al momento de la compensacion se le pague a el, si el mensaje es firmado con un certificado digital se garantiza la integridad de los datos y se evita la manipulacion de los datos en transito ya que al hacer cualquier cambio en el mensaje la firma no coincidira con el mensaje y se rechazara la peticion.
+
+
+#### 2.3. Escenarios de  Disponibilidad
+
+| Escenario #: 8 | Fallo de un microservicio y recuperación sin afectar la disponibilidad general |
+|----------------|-------------------------------------------------------------------------------------------|
+| **Fuente** | Fallo en un microservicio dentro de la arquitectura del sistema |
+| **Estímulo** | Un microservicio crítico (ej. procesamiento de datos) deja de responder debido a un error interno o fallo en su infraestructura |
+| **Ambiente** | Producción, en operación normal con múltiples servicios en ejecución |
+| **Artefacto** | microservicios comunicándose entre sí |
+| **Respuesta** | El sistema detecta la falla y redirige las solicitudes a una instancia redundante del microservicio sin afectar la disponibilidad del sistema |
+| **Medida de la respuesta** | 99.99% del tiempo sistema responde de forma correcta |
+
+| Decisión arquitectural | Punto de Sensibilidad | Trade-off | Riesgo |
+|------------------------|-----------------------|-----------|--------|
+| Despliegue de múltiples instancias del microservicio con balanceo de carga | Capacidad de distribuir la carga entre instancias | Mayor uso de recursos y costo operativo | Riesgo de sobrecarga si no se distribuye correctamente |
+| Uso de Circuit Breaker para aislar fallos | Aislar fallos y evitar que afecten otros servicios | Posible degradación del servicio en lugar de una caída completa | Configuración incorrecta puede bloquear tráfico legítimo |
+| Comunicación asíncrona mediante colas de mensajes | Garantizar la entrega de solicitudes sin pérdida de datos | Mayor latencia en la entrega de respuestas | Mayor complejidad en la administración de mensajes |
+
+- *Diagrama*:  
+
+- *Racionale*:  
+
+Hablando de microservicios, la disponibilidad se garantizan mediante balanceo de carga, estrategias de *failover*, y patrones como *Circuit Breaker* para aislar fallos y evitar efectos en cascada. La comunicación asíncrona con colas de mensajes permite manejar interrupciones sin pérdida de datos, asegurando una recuperación automática y mínima afectación al usuario. Esto optimiza la estabilidad del sistema, permitiendo escalar eficientemente y operar de manera continua como se menciona antes, en entornos de producción.  
+
+
+
+
+
