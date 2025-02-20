@@ -147,6 +147,24 @@ El uso de un protocolo de comunicación seguro permite rechazar las peticiones m
 
 #### 2.3. Escenarios de  Disponibilidad
 
+| Escenario #:7 | Fallo de un nodo de procesamiento de datos y recuperación automática |
+|----------------|-------------------------------------------------------------------------------------------|
+| Fuente | Un fallo inesperado en un nodo de procesamiento  |
+| Estímulo | Un servidor de procesamiento fallando |
+| Ambiente | Producción, en operación normal con tráfico real de ingestión de datos|
+| Artefacto | Nodo de procesamiento dentro del servicio de ingestión y procesamiento de datos |
+| Respuesta | El sistema redirige la carga automáticamente a otros nodos disponibles sin interrumpir el flujo de datos |
+| Medida de la respuesta | Tiempo de recuperación menor a 30 segundos sin pérdida de datos |
+
+| Decisión arquitectural | Punto de Sensibilidad | Trade-off | Riesgo |
+|------------------------|-----------------------|-----------|--------|
+| Balanceador de carga | Capacidad de distribuir la carga de manera eficiente | Aumento en la latencia por redirección de tráfico |  Configuración incorrecta puede causar desequilibrios en la distribución | 
+| Estrategias de failover con nodos redundantes | Sincronización y replicación de datos entre nodos | Mayor costo por infraestructura redundante | Riesgo de sobrecarga en los nodos restantes | 
+
+- *Justificación*: La capacidad del sistema para recuperarse rápidamente ante la falla de un nodo es clave para garantizar la disponibilidad del servicio sin interrupciones. La combinación de balanceo de carga y failover con nodos redundantes permite distribuir la carga eficientemente y redirigir el tráfico de manera automática en caso de falla, minimizando el impacto en el procesamiento de datos médicos. 
+
+- *Diagrama*:
+
 | Escenario #: 8 | Fallo de un microservicio y recuperación sin afectar la disponibilidad general |
 |----------------|-------------------------------------------------------------------------------------------|
 | **Fuente** | Fallo en un microservicio dentro de la arquitectura del sistema |
@@ -162,9 +180,9 @@ El uso de un protocolo de comunicación seguro permite rechazar las peticiones m
 | Uso de Circuit Breaker para aislar fallos | Aislar fallos y evitar que afecten otros servicios | Posible degradación del servicio en lugar de una caída completa | Configuración incorrecta puede bloquear tráfico legítimo |
 | Comunicación asíncrona mediante colas de mensajes | Garantizar la entrega de solicitudes sin pérdida de datos | Mayor latencia en la entrega de respuestas | Mayor complejidad en la administración de mensajes |
 
-- *Diagrama*:  
+- *Justificación*:  Hablando de microservicios, la disponibilidad se garantizan mediante balanceo de carga, estrategias de *failover*, y patrones como *Circuit Breaker* para aislar fallos y evitar efectos en cascada. La comunicación asíncrona con colas de mensajes permite manejar interrupciones sin pérdida de datos, asegurando una recuperación automática y mínima afectación al usuario. Esto optimiza la estabilidad del sistema, permitiendo escalar eficientemente y operar de manera continua como se menciona antes, en entornos de producción.  
 
-- *Racionale*:  Hablando de microservicios, la disponibilidad se garantizan mediante balanceo de carga, estrategias de *failover*, y patrones como *Circuit Breaker* para aislar fallos y evitar efectos en cascada. La comunicación asíncrona con colas de mensajes permite manejar interrupciones sin pérdida de datos, asegurando una recuperación automática y mínima afectación al usuario. Esto optimiza la estabilidad del sistema, permitiendo escalar eficientemente y operar de manera continua como se menciona antes, en entornos de producción.  
+- *Diagrama*:  
 
 
 
