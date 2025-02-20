@@ -147,6 +147,7 @@ El uso de un protocolo de comunicación seguro permite rechazar las peticiones m
 
 #### 2.3. Escenarios de  Disponibilidad
 
+##### 2.3.1.  Fallo de un nodo de procesamiento de datos y recuperación automática 
 | Escenario #:7 | Fallo de un nodo de procesamiento de datos y recuperación automática |
 |----------------|-------------------------------------------------------------------------------------------|
 | Fuente | Un fallo inesperado en un nodo de procesamiento  |
@@ -165,6 +166,7 @@ El uso de un protocolo de comunicación seguro permite rechazar las peticiones m
 
 - *Diagrama*:
 
+##### 2.3.2.  Fallo de un microservicio y recuperación sin afectar la disponibilidad general
 | Escenario #: 8 | Fallo de un microservicio y recuperación sin afectar la disponibilidad general |
 |----------------|-------------------------------------------------------------------------------------------|
 | **Fuente** | Fallo en un microservicio dentro de la arquitectura del sistema |
@@ -184,7 +186,7 @@ El uso de un protocolo de comunicación seguro permite rechazar las peticiones m
 
 - *Diagrama*:  
 
-
+##### 2.3.3. Fallo en la base de datos con información ya procesados y continuidad del servicio
 | Escenario #: 9 | Fallo en la base de datos con información ya procesados y continuidad del servicio |
 |----------------|----------------------------------------------------------------|
 | Fuente | Falla en la base de datos con información ya procesados por caída del servidor o corrupción de datos |
