@@ -164,9 +164,7 @@ El uso de un protocolo de comunicación seguro permite rechazar las peticiones m
 
 - *Diagrama*:  
 
-- *Racionale*:  
-
-Hablando de microservicios, la disponibilidad se garantizan mediante balanceo de carga, estrategias de *failover*, y patrones como *Circuit Breaker* para aislar fallos y evitar efectos en cascada. La comunicación asíncrona con colas de mensajes permite manejar interrupciones sin pérdida de datos, asegurando una recuperación automática y mínima afectación al usuario. Esto optimiza la estabilidad del sistema, permitiendo escalar eficientemente y operar de manera continua como se menciona antes, en entornos de producción.  
+- *Racionale*:  Hablando de microservicios, la disponibilidad se garantizan mediante balanceo de carga, estrategias de *failover*, y patrones como *Circuit Breaker* para aislar fallos y evitar efectos en cascada. La comunicación asíncrona con colas de mensajes permite manejar interrupciones sin pérdida de datos, asegurando una recuperación automática y mínima afectación al usuario. Esto optimiza la estabilidad del sistema, permitiendo escalar eficientemente y operar de manera continua como se menciona antes, en entornos de producción.  
 
 
 
