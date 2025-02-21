@@ -211,9 +211,11 @@ El uso de un protocolo de comunicación seguro permite rechazar las peticiones m
 | Mecanismo de failover automático con detección de fallos | Minimizar tiempo de inactividad | Requiere monitoreo constante para evitar activaciones innecesarias | Conmutación accidental si hay falsos positivos en la detección de fallos |
 | Uso de caché distribuida para reducir carga en la base de datos | Mejorar disponibilidad ante fallas transitorias | Datos en caché pueden no estar actualizados en tiempo real | Necesidad de definir estrategias adecuadas de invalidación |
 
-- *Justificación*:  La continuidad de los servicios de salud depende de la disponibilidad ininterrumpida de la base de datos, ya que almacena información crítica de pacientes. Implementar estrategias de replicación, *failover* automático y caché distribuida permite garantizar un tiempo de conmutación mínimo, evitando interrupciones en la atención médica. Estas prácticas aseguran que los profesionales de la salud puedan acceder a la información cuando la necesiten, minimizando riesgos operacionales en entornos de misión crítica.  
-
-- *Diagrama*:  
+- *Justificación*:  La disponibilidad ininterrumpida del sistema es fundamental para el procesamiento de los datos. Para evitar interrupciones en el flujo de trabajo, se implementan estrategias de replicación y failover automático, asegurando un tiempo de conmutación mínimo en caso de fallos. Implementar estrategias de replicación, *failover* automático permite garantizar un tiempo de conmutación mínimo, evitando interrupciones. Estas prácticas aseguran que los profesionales de la salud puedan acceder a la información cuando la necesiten, minimizando riesgos operacionales en entornos criticos.  
 
 
+| Diagrama |
+|------------------------|
+| ![image](https://github.com/user-attachments/assets/07461472-8de4-4e24-a52d-0b02c8376263) |
 
+Es importante destacar que este diseño utiliza CQRS, pero no como una estrategia de disponibilidad, sino para mejorar la escalabilidad del sistema. CQRS permite manejar de manera eficiente la alta demanda de ingesta y consulta de datos, separando las operaciones de lectura y escritura. Sin embargo, en este escenario de disponibilidad, la estrategia clave no es CQRS, sino los mecanismos de replicación y failover, que garantizan la continuidad del servicio ante posibles fallos en la base de datos.
