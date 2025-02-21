@@ -164,7 +164,11 @@ El uso de un protocolo de comunicación seguro permite rechazar las peticiones m
 
 - *Justificación*: La capacidad del sistema para recuperarse rápidamente ante la falla de un nodo es clave para garantizar la disponibilidad del servicio sin interrupciones. La combinación de balanceo de carga y failover con nodos redundantes permite distribuir la carga eficientemente y redirigir el tráfico de manera automática en caso de falla, minimizando el impacto en el procesamiento de datos médicos. 
 
-- *Diagrama*:
+| Diagrama |
+|------------------------|
+| ![image](https://github.com/user-attachments/assets/c396f83a-c942-4f44-9fda-70a136d63fd1) | 
+
+
 
 ##### 2.3.2.  Fallo de un microservicio y recuperación sin afectar la disponibilidad general
 | Escenario #: 8 | Fallo de un microservicio y recuperación sin afectar la disponibilidad general |
