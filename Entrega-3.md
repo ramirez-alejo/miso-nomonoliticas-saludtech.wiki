@@ -50,6 +50,7 @@ Posteriormente, el módulo de lectura, aprovechando modelos de lectura especiali
 | Uso de un balanceador de carga | Modulo de consultas | Usar un balanceador de carga puede aumentar la complejidad de la arquitectura | Aumentar la complejidad de la arquitectura e incrementar el tiempo de desarrollo
 
 - *Diagrama*:
+![Bulkhead](https://github.com/user-attachments/assets/dad7048b-526d-4287-b802-2c63ba5497b0)
 
 - *Racionale*: 
 El uso del patron Bulkhead permite aislar los recursos de un usuario, evitando que un usuario acapare los recursos del sistema y afecte el rendimiento para otros usuarios. Por medio del uso de un balanceador de carga se puede enrutar las peticiones de un usuario a la misma instancia del modulo de consultas, asi si genera una demanda muy alta de peticiones no afectara el rendimiento de otros usuarios.
