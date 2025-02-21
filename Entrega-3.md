@@ -189,7 +189,11 @@ El uso de un protocolo de comunicación seguro permite rechazar las peticiones m
 
 - *Justificación*:  En un entorno de procesamiento de imágenes médicas, la arquitectura basada en microservicios y comunicación por eventos permite manejar fallos de forma graceful, asegurando la continuidad del servicio sin interrupciones visibles para el usuario. Gracias al balanceo de carga, las solicitudes se redirigen automáticamente a instancias operativas. 
 
-- *Diagrama*:  
+
+| Diagrama |
+|------------------------|
+| ![image](https://github.com/user-attachments/assets/131a8253-8441-4dce-8d1f-37f8b9e443fe) |
+
 
 ##### 2.3.3. Fallo en la base de datos con información ya procesados y continuidad del servicio
 | Escenario #: 9 | Fallo en la base de datos con información ya procesados y continuidad del servicio |
