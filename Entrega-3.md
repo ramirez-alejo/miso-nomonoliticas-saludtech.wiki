@@ -72,9 +72,10 @@ El uso del patron Bulkhead permite aislar los recursos de un usuario, evitando q
 | Uso de un sistema de monitoreo | Modulo de Ingestión | Usar un sistema de monitoreo puede aumentar la complejidad de la arquitectura | Aumentar la complejidad de la arquitectura e incrementar el tiempo de desarrollo
 
 - *Diagrama*:
+![OrquestadorContenedores](https://github.com/user-attachments/assets/9a0bc885-5f21-4734-a4c5-ce68bfe8a5cf)
 
 - *Racionale*:
-El uso de un orquestador de contenedores permite reiniciar el microservicio de Ingestión en caso de un memory leak al combinarlo con el uso de un sistema de monitoreo permite detectar el memory leak y reiniciar el microservicio de Ingestión en menos de 60 segundos.
+Utilizar un orquestador de contenedores como Kubernetes, junto con un sistema de monitoreo, permite detectar rápidamente un memory leak y reiniciar automáticamente el microservicio de Ingestión en menos de 60 segundos.
 
 
 
