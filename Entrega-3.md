@@ -150,7 +150,7 @@ El uso de un protocolo de comunicación seguro permite rechazar las peticiones m
 ##### 2.3.1.  Fallo de un nodo de procesamiento de datos y recuperación automática 
 | Escenario #:7 | Fallo de un nodo de procesamiento de datos y recuperación automática |
 |----------------|-------------------------------------------------------------------------------------------|
-| Fuente | Un fallo inesperado en un nodo de procesamiento  |
+| Fuente | Un fallo inesperado en un nodo de procesamiento (heartbeat monitor)  |
 | Estímulo | Un servidor de procesamiento fallando |
 | Ambiente | Producción, en operación normal con tráfico real de ingestión de datos|
 | Artefacto | Nodo de procesamiento dentro del servicio de ingestión y procesamiento de datos |
