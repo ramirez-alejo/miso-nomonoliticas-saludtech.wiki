@@ -150,7 +150,7 @@ El uso de un protocolo de comunicación seguro permite rechazar las peticiones m
 ##### 2.3.1.  Fallo de un nodo de procesamiento de datos y recuperación automática 
 | Escenario #:7 | Fallo de un nodo de procesamiento de datos y recuperación automática |
 |----------------|-------------------------------------------------------------------------------------------|
-| Fuente | Un fallo inesperado en un nodo de procesamiento (heartbeat monitor)  |
+| Fuente | Un fallo inesperado en un nodo de procesamiento  |
 | Estímulo | Un servidor de procesamiento fallando |
 | Ambiente | Producción, en operación normal con tráfico real de ingestión de datos|
 | Artefacto | Nodo de procesamiento dentro del servicio de ingestión y procesamiento de datos |
@@ -173,20 +173,21 @@ El uso de un protocolo de comunicación seguro permite rechazar las peticiones m
 ##### 2.3.2.  Fallo de un microservicio y recuperación sin afectar la disponibilidad general
 | Escenario #: 8 | Fallo de un microservicio y recuperación sin afectar la disponibilidad general |
 |----------------|-------------------------------------------------------------------------------------------|
-| **Fuente** | Fallo en un microservicio dentro de la arquitectura del sistema |
-| **Estímulo** | Un microservicio crítico (ej. procesamiento de datos) deja de responder debido a un error interno o fallo en su infraestructura |
-| **Ambiente** | Producción, en operación normal con múltiples servicios en ejecución |
-| **Artefacto** | microservicios comunicándose entre sí |
-| **Respuesta** | El sistema detecta la falla y redirige las solicitudes a una instancia redundante del microservicio sin afectar la disponibilidad del sistema |
-| **Medida de la respuesta** | 99.99% del tiempo sistema responde de forma correcta |
+| **Fuente** | Heartbeat Monitor |  
+| **Estímulo** | Un nodo de despliegue de un microservicio STA falla |  
+| **Ambiente** | Producción en modo degradado |  
+| **Artefacto** | Nodo de despliegue de microservicios |  
+| **Respuesta** | El balanceador de carga detecta la falla y redirige las solicitudes a otro nodo operativo, asegurando la continuidad del servicio |  
+| **Medida de la respuesta** | 99.99% del tiempo, el sistema responde correctamente sin interrupción |  
 
-| Decisión arquitectural | Punto de Sensibilidad | Trade-off | Riesgo |
-|------------------------|-----------------------|-----------|--------|
-| Despliegue de múltiples instancias del microservicio con balanceo de carga | Capacidad de distribuir la carga entre instancias | Mayor uso de recursos y costo operativo | Riesgo de sobrecarga si no se distribuye correctamente |
-| Uso de Circuit Breaker para aislar fallos | Aislar fallos y evitar que afecten otros servicios | Posible degradación del servicio en lugar de una caída completa | Configuración incorrecta puede bloquear tráfico legítimo |
-| Comunicación asíncrona mediante colas de mensajes | Garantizar la entrega de solicitudes sin pérdida de datos | Mayor latencia en la entrega de respuestas | Mayor complejidad en la administración de mensajes |
+| Decisión Arquitectural | Punto de Sensibilidad | Trade-off | Riesgo |  
+|------------------------|-----------------------|-----------|--------|  
+| **Despliegue de microservicios con escalado automático y redundancia** | Desacoplamiento del sistema y disponibilidad | Mayor uso de recursos y costos operativos | Si la infraestructura no es redundante, puede haber puntos de fallo críticos |  
+| **Comunicación basada en colas de mensajes** | Evitar pérdida de datos en procesos médicos | Aumento de latencia en la entrega de resultados | Si no se configuran adecuadamente los reintentos, puede haber pérdida de información médica |  
+| **Uso de Circuit Breaker y fallback services** | Aislamiento de fallos en servicios críticos como gestión de pacientes o consultas remotas | Degradación del servicio en lugar de una caída total | Configuración incorrecta puede bloquear solicitudes legítimas |  
 
-- *Justificación*:  Hablando de microservicios, la disponibilidad se garantizan mediante balanceo de carga, estrategias de *failover*, y patrones como *Circuit Breaker* para aislar fallos y evitar efectos en cascada. La comunicación asíncrona con colas de mensajes permite manejar interrupciones sin pérdida de datos, asegurando una recuperación automática y mínima afectación al usuario. Esto optimiza la estabilidad del sistema, permitiendo escalar eficientemente y operar de manera continua como se menciona antes, en entornos de producción.  
+
+- *Justificación*:  En un entorno de procesamiento de imágenes médicas, garantizar la disponibilidad del sistema es crucial para evitar interrupciones en el acceso a datos críticos. La combinación de balanceo de carga, escalado automático y comunicación basada colas dem ensajes permite qu ante la falla de un nodo, las solicitudes sean redirigidas sin afectar el servicio. Además, el uso de Circuit Breaker y mecanismos de fallback asegura la continuidad operativa, minimizando el impacto en la experiencia del usuario y evitando la pérdida de información médica esencial.
 
 - *Diagrama*:  
 
