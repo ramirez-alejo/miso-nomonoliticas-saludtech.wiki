@@ -193,7 +193,7 @@ El uso de un protocolo de comunicación seguro permite rechazar las peticiones m
 | Diagrama |
 |------------------------|
 | ![image](https://github.com/user-attachments/assets/131a8253-8441-4dce-8d1f-37f8b9e443fe) |
-
+| El ejemplo ilustra solo un bff con sus microservicios, los otros expuestos estan para ver el ambiente general de STA|
 
 ##### 2.3.3. Fallo en la base de datos con información ya procesados y continuidad del servicio
 | Escenario #: 9 | Fallo en la base de datos con información ya procesados y continuidad del servicio |
