@@ -187,7 +187,7 @@ El uso de un protocolo de comunicación seguro permite rechazar las peticiones m
 | **Uso de Circuit Breaker y fallback services** | Aislamiento de fallos en servicios críticos como gestión de pacientes o consultas remotas | Degradación del servicio en lugar de una caída total | Configuración incorrecta puede bloquear solicitudes legítimas |  
 
 
-- *Justificación*:  En un entorno de procesamiento de imágenes médicas, garantizar la disponibilidad del sistema es crucial para evitar interrupciones en el acceso a datos críticos. La combinación de balanceo de carga, escalado automático y comunicación basada colas dem ensajes permite qu ante la falla de un nodo, las solicitudes sean redirigidas sin afectar el servicio. Además, el uso de Circuit Breaker y mecanismos de fallback asegura la continuidad operativa, minimizando el impacto en la experiencia del usuario y evitando la pérdida de información médica esencial.
+- *Justificación*:  En un entorno de procesamiento de imágenes médicas, la arquitectura basada en microservicios y comunicación por eventos permite manejar fallos de forma graceful, asegurando la continuidad del servicio sin interrupciones visibles para el usuario. Gracias al balanceo de carga, las solicitudes se redirigen automáticamente a instancias operativas. 
 
 - *Diagrama*:  
 
