@@ -11,25 +11,27 @@
 ### 2. Definición de los 3 escenarios de calidad para cada atributo de calidad 
 
 #### 2.1. Escenarios de  Escalabilidad
-##### 2.1.1.  Escenario de pico de ingesta de datos o lectura de datos
-| Escenario #: 1 | Escenario de pico de ingesta y consulta de datos de manera aleatoria |
+##### 2.1.1. Consultas masivas con filtros específicos de metadata
+| Escenario #: 1 | Escenario de consultas masivas con el uso de filtros de metadata |
 |----------------|-------------------------------------------------------------------------------------------|
-| Fuente | Alta demanda de diferentes usuarios y sistemas, trabajos de ingestión procesando nuevas imágenes médicas, Clientes consultando datos para entrenar modelos de IA y realizar análisis.  |
-| Estímulo | Pico de ingesta de datos y consultas de manera aleatoria |
+| Fuente | Alta demanda de diferentes usuarios y sistemas, trabajos de ingestión procesando nuevas imágenes médicas, clientes consultando datos para entrenar modelos de IA y realizar análisis. |
+| Estímulo | Pico de consultas con filtros comunes; se presenta una pandemia de una infección respiratoria y se dispara el número de consultas con filtros relacionados a síntomas como fiebre y estornudo, y con condiciones inflamatorias. |
 | Ambiente | Producción, en operación normal |
-| Artefacto | Modulo de Ingestión y Anonimización, modulo de consultas y sus bases de datos asociadas |
-| Respuesta | El sistema escala horizontalmente de manera independiente el modulo d eingestion y de consultas para manejar la demanda, sin que al alta demanda de ingestion afecte la consulta de datos  y viceversa |
-| Medida de la respuesta | (a) 100% de las peticiones de ingestion y consulta son atendidas<br>(b) El tiempo de respuesta de las peticiones de ingestion y consulta es menor a 1 segundo <br>(c) El sistema escala horizontalmente de manera independiente el modulo de ingestion y de consultas para manejar la demanda <br>(d) Una alta demanda de ingestion no genera deadlosk en las consultas y viceversa |
+| Artefacto | Módulo de consultas y sus bases de datos asociadas |
+| Respuesta | El servicio de consultas enruta cada petición, según sus filtros, al modelo de lectura especializado correspondiente, garantizando que la alta demanda en ingestión no afecte la consulta de datos y escalando las instancias que procesan cada filtro de manera independiente. |
+| Medida de la respuesta | (a) 100% de las peticiones de consulta son atendidas<br>(b) El tiempo de respuesta de las peticiones, por filtro específico, es de 5 segundos o menos.<br>(c) El sistema escala horizontalmente de manera independiente las instancias que procesan los filtros de consulta para manejar la demanda.<br>(d) Una alta demanda de ingestión no genera deadlock en las consultas. |
 
 | Decisión arquitectural | Punto de Sensibilidad | Trade-off | Riesgo |
 |------------------------|-----------------------|-----------|--------|
-| Usar CQRS para separar la escritura de la lectura | Modulo de Ingestión y Anonimización, modulo de consultas | Usar CQRS puede aumentar la complejidad de la arquitectura | Aumentar la complejidad de la arquitectura e incrementar el tiempo de desarrollo
-| Usar una arquitectura basada en eventos con broker de mensajeria | Modulo de Ingestión y Anonimización, modulo de consultas | Usar una arquitectura basada en eventos con broker de mensajeria puede aumentar la complejidad de la arquitectura | Aumentar la complejidad de la arquitectura e incrementar el tiempo de desarrollo
+| Tener múltiples modelos de lectura en vez de una única agregación. | Módulo de consultas (como se indica en el diagrama por medio de la línea punteada en color rojo) | Se incrementa la complejidad del sistema a cambio de escalabilidad (al poder atender un mayor número de consultas en menos tiempo y replicando una cantidad menor de información), rendimiento o eficiencia (al atender las consultas en menor tiempo). | Perder la consistencia en alguno de los almacenamientos de filtros debido a fallas en la propagación de los eventos. |
+| Usar una arquitectura basada en eventos con broker de mensajería | Módulo de Ingestión y Anonimización, Módulo de consultas | Usar una arquitectura basada en eventos con broker de mensajería puede aumentar la complejidad de la arquitectura. | Aumentar la complejidad de la arquitectura e incrementar el tiempo de desarrollo. |
 
 - *Diagrama*:
+![Disponibilidad 1](https://github.com/user-attachments/assets/dcbd6b3e-06ea-4463-bb66-e58d5a7519a1)
 
-- *Racionale*:
-El uso de CQRS permite separar la escritura de la lectura, permitiendo escalar de manera independiente el modulo de ingestion y de consultas para manejar la demanda. Por otro lado, el uso de una arquitectura basada en eventos con broker de mensajeria permite escalar de manera horizontal los diferentes modulos del sistema y agrega resilencia al sistema.
+- *Justificación*:
+Debido a la gran cantidad de datos y al tamaño de la agregación de imágenes médicas, proponemos generar eventos específicos para pequeñas agrupaciones en el módulo de ingestión. Estos eventos son persistidos por manejadores de filtros (del módulo de consultas).  
+Posteriormente, el módulo de lectura, aprovechando modelos de lectura especializados, invoca cada filtro para obtener la llave primaria o ID de la imagen médica que cumple el criterio y, utilizando estos IDs, consulta la agregación completa de imágenes médicas. Este método reduce significativamente la complejidad de las consultas a realizar en el motor que almacena las imágenes médicas (eliminando la necesidad de cláusulas "Where" complejas) y reduce el tiempo de respuesta en comparación con la consulta sobre la agregación completa de imágenes. También permite escalar de manera independiente los filtros; para el escenario presentado, en el que los filtros se concentran en síntomas y condiciones inflamatorias, se pueden escalar las instancias que procesan los filtros de metadatos y atributos sin escalar los demás filtros.
 
 
 ##### 2.1.2. Escenario de acaparamiento de recursos por parte de un usuario
