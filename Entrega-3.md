@@ -100,6 +100,7 @@ Utilizar un orquestador de contenedores como Kubernetes, junto con un sistema de
 
 
 - *Diagrama*:
+![SideCar](https://github.com/user-attachments/assets/025b2a33-42e9-4a0d-be51-b1cf4494eafb)
 
 - *Racionale*:
 El uso de un sidecar de seguridad con logica para validar las peticiones permite rechazar las peticiones maliciosas y registrar el evento para auditoría, sin filtrar información sensible ni comprometer la base de datos. Por otro lado, el uso de un firewall de aplicaciones web permite rechazar las peticiones maliciosas y registrar el evento para auditoría, sin filtrar información sensible ni comprometer la base de datos.
