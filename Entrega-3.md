@@ -122,6 +122,7 @@ El uso de un sidecar de seguridad con logica para validar las peticiones permite
 | Añadir un firewall de aplicaciones web | Servicio de Ingestión y Anonimización | Añadir un firewall de aplicaciones web puede aumentar la complejidad de la arquitectura | Rechazar peticiones legítimas
 
 - *Diagrama*:
+![SideCar_0](https://github.com/user-attachments/assets/a0479634-6060-4f7a-bf9b-c790190a9309)
 
 - *Racionale*:
 El uso de un sidecar de seguridad con logica para validar las peticiones permite rechazar las peticiones maliciosas y registrar el evento para auditoría, sin filtrar información sensible ni comprometer la base de datos. Por otro lado, el uso de un firewall de aplicaciones web permite rechazar las peticiones maliciosas y registrar el evento para auditoría, sin filtrar información sensible ni comprometer la base de datos.
