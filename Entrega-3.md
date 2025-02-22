@@ -146,6 +146,7 @@ El uso de un sidecar de seguridad con logica para validar las peticiones permite
 | Agregar una firma a los mensajes usando un certificado digital a acada uno de los eventos generados en el sistema, para garantizar la integridad de los datos | Servicio de Ingestión y Anonimización | Agregar una firma a los mensajes usando un certificado digital requiere de trabajo adicional de infraestructura para la generacion y manejo de los certificados | Vencimiento de los certificados o perdida de mensajes por problemas de sincronización (generacion de la firma con un certificado y verificacion con otro)
 
 - *Diagrama*:
+![Firmado](https://github.com/user-attachments/assets/94d63436-e4c0-42cd-8347-bf406a7d4e0b)
 
 - *Racionale*:
 El uso de un protocolo de comunicación seguro permite rechazar las peticiones maliciosas y registrar el evento para auditoría, admitir datos manipulados ni comprometer la base de datos. Por ejemplo un proveedor podria intentar manipular los datos de otros proveedores para simular que le pertenecen y asi al momento de la compensacion se le pague a el, si el mensaje es firmado con un certificado digital se garantiza la integridad de los datos y se evita la manipulacion de los datos en transito ya que al hacer cualquier cambio en el mensaje la firma no coincidira con el mensaje y se rechazara la peticion.
