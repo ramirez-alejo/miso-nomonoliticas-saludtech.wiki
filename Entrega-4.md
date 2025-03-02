@@ -31,7 +31,7 @@ Posteriormente, el módulo de consultas, aprovechando modelos de lectura especia
 #### 1.2. Escenarios de  Disponibilidad
 
 ##### 1.2.1.  Fallo de un microservicio y recuperación sin afectar la disponibilidad general
-| Escenario #: 8 | Fallo de un microservicio y recuperación sin afectar la disponibilidad general |
+| Escenario #: 2 | Fallo de un microservicio y recuperación sin afectar la disponibilidad general |
 |----------------|-------------------------------------------------------------------------------------------|
 | **Fuente** | Heartbeat Monitor |  
 | **Estímulo** | Un nodo de despliegue de un microservicio STA falla |  
@@ -59,7 +59,7 @@ Posteriormente, el módulo de consultas, aprovechando modelos de lectura especia
 #### 1.3. Escenarios de Seguridad
 
 ##### 1.3.1 Protección contra fuga de información sensible en errores
-| Escenario #: 10 | Protección contra fuga de información sensible en errores |
+| Escenario #: 3| Protección contra fuga de información sensible en errores |
 |-----------------|-----------------------------------------------------------|
 | Fuente | Un atacante externo o interno |
 | Estímulo | Intento de provocar errores en la aplicación para obtener información sensible sobre la implementación interna |
