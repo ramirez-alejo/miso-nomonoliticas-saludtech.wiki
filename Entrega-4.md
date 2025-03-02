@@ -79,4 +79,119 @@ Justificación: La protección contra la fuga de información sensible en los me
 |------------------------|
 |![image](https://github.com/user-attachments/assets/809e4c85-5f91-4b77-a57d-d50fdcda6a71) |
 
+
+## 2. **La comunicacion debe hacerse usando comando y eventos**
+Para el punto descrito en la rubrica "_**La arquitectura debe seguir los principios de microservicios basados en eventos. Por tal motivo, la  comunicación entre los servicios debe hacerse usando comandos y eventos**_"
+
+Los llamados sincronos que utilizamos en la entrega pasada fueron reemplazados por comandos y eventos, ademas de implementar Sagas para el manejos de transacciones largas y distribuidas. En este caso tenemos dos Sagas que utilizan Redis como almacemaniento de estado de manera que es posible escalar teniendo multiples copias del orquestador con un unico storage (escalable como lo es redis cache).
+
+### 2.1 **Saga Ingestion**
+
+El proceso de ingestion implementa una saga para el procesamiento de las imagenes, contamos con dos de los servicios descritos en nuestro diagrama de arquitectura, Anonimizacion y Metadata, al cargarse una imagen medica, se devuelve el identificado de la saga y se generan dos comandos, Anonimizar y GenerarMetadata, estos comandos son procesados por los microservicios de Anonimizacion y metadatos respectivamente que al terminar de procesar generan los eventos Anonimizada y MetadataGenerada, estos son procesados por la saga y cuando se encuentran completos, actualizar el estado de la saga y almacena la informacion contenida en estos eventos.
+
+El detalle del codigo de esta saga esta presente en el archivo 'SaludTechDeLosAlpes/Ingestion/Ingestion.Aplicacion/Sagas/ImagenIngestionSagaOrchestrator.cs', como su nombre lo dice utilizamos el patron de orquestacion.
+
+| Diagrama |
+|------------------------|
+| ![temp_image_1740883687944](https://github.com/user-attachments/assets/9fc96679-5210-4123-9f73-6def134c474f) |
+
+### 2.2 **Saga Consultas**
+
+Como parte de la entrega realizamos la actualizacion de los servicios desarrollados en la entrega anterior para incluir el patron de saga y que la comunicacion entre servicios sea completamente asincrona. El servicio de consultas recibe una solicitud, esta crea la saga y como parte de la saga dos eventos, ConsultaDemografia y ConsultaModalidad, estos comandos son procesados por los servicio de filtros correspondientes (Demografia y Modalidad) y estos generan un evento con el resultado del filtrado ImagenConsultaDemografiaResponseEvent y ImagenConsultaModalidadResponseEvent, la saga verifica que tiene la respuesta de ambos servicios y combina su respuesta (Utliza unicamente los IDs que coinciden en las respuestas de ambos filtros), Actualiza el estado de la saga y devuelve la respuesta cuando es consultada.
+
+| Diagrama |
+|------------------------|
+| ![temp_image_1740849385646](https://github.com/user-attachments/assets/368150a3-052a-4fee-aa57-bb4a1fe9ce5c) |
+
+### 3. **Diseño de Eventos para Escenarios de Calidad **
+Para el punto descrito en la rubrica: "_**Sea claro en la definición de los eventos de acuerdo al escenario de calidad que desea satisfacer**_"
+
+#### 3.1 **Tipo de Eventos: Integración vs. Estado**
+
+##### 3.1.1 **Evento de Integración **
+Nuestra solución utiliza principalmente eventos de integración para la comunicación entre microservicios,  esto se evidencia en los eventos como ImagenConsultaDemografiaRequestCommand, ImagenConsultaModalidadRequestCommand y ImagenConsultaDataRequestCommand que se utilizan para solicitar información entre servicios.
+Los eventos de respuesta como ImagenConsultaDemografiaResponseEvent y ImagenConsultaModalidadResponseEvent que transportan resultados entre servicios.
+
+
+**Justificación**: Los eventos de integración son más adecuados para este sistema porque:
+
+* Acoplamiento débil: Permiten que los microservicios (demografía, modalidad, consulta) evolucionen independientemente.
+* Escalabilidad: Facilitan la distribución de carga entre múltiples instancias de cada servicio.
+* Resiliencia: Si un servicio falla temporalmente, los mensajes pueden ser procesados cuando se recupere.
+
+
+##### 3.1.2. **Eventos con Estado**
+Aunque predominan los eventos de integración, también se utilizamos eventos con carga de estado en casos específicos:
+
+* El ImagenConsultaSagaState mantiene el estado completo de una transacción distribuida y este estado se persiste en Redis a través de RedisSagaStateRepository.
+
+
+**Justificación**: Los eventos con estado son necesarios para transacciones distribuidas ya que nos permiten mantener la consistencia a través de múltiples servicios y ademas:
+
+* Recuperación ante fallos: Facilitan la recuperación del estado de una transacción si un servicio falla.
+* Auditoría: Proporcionan un registro completo de las operaciones realizadas.
+
+
+#### 3.2. **Tecnología de Serialización**
+
+Nuestra solución actual utiliza JSON (a través de System.Text.Json) para la serialización de eventos. Sin embargo, para mejorar el rendimiento y la evolución del esquema, planeamos migrar a Protobuf para la siguiente entrega.
+
+No contenplamos el uso de Avro debido a que consideramos que incrementa la complejidad de nuestro experimento sin favorecer los atributos de calidad que seleccionamos.
+
+
+### 4. **Capacidades de Escalado**
+
+Para el punto descrito en la rubrica: "_**Para probar las capacidades de escalado, los ingenieros esperan que usted desarrolle al menos 4 
+microservicios**_"
+
+Nuestra solucion cuenta actualmente con 6 microservicios, de color verde en el siguiente diagrama, y se pueden ver al deplegar la solucion o revisando el archivo "miso-nomonoliticas-saludtech\SaludTechDeLosAlpes\docker-compose.yml"
+
+| Diagrama |
+|------------------------|
+| ![CQRS_1](https://github.com/user-attachments/assets/6cce5906-9697-4a74-b63c-269f41f1a736) |
+
+### 4.1. **Broker de mensajeria**
+
+Nuestra solucion utiliza Apache Pulsar deacuerdo a lo requerido, y se puede ver al deplegar la solucion o revisando el archivo "miso-nomonoliticas-saludtech\SaludTechDeLosAlpes\docker-compose.yml"
+
+### 5.  **Patrones y tácticas para el almacenado de los datos**
+
+Para el punto descrito en la rubrica: "_**En su experimentación debe ser claro que patrones y tácticas para el almacenado de los datos sus 
+microservicios van a usar**_"
+Nuestra solucion utiliza alamcenamiento descentralizado, en los servicios Anonimizacion, Metadata, Demografia y Modalidad cuentan con su propia base de datos de uso exclusivo.
+
+Nuestro diseño contempla la base de datos de ingestion como un DataLake o DataStore, pero para nuestra exerimentacion esta es en realidad una base de datos POstgres como la de los otros servicios, esta base de datos es accedida de manera indirecto por otros servicios como el de consultas, por lo tanto la describiriamos como Hibrida.
+
+
+### 6.  **Patrones para el almacenamiento**
+
+Para el punto descrito en la rubrica: "_**En términos de patrones para el almacenamiento, decida si va usar un modelo clásico CRUD o Event 
+Sourcing**_"
+
+En nuestra solucion utilizamos los siguientes patrones para almacenamiento:
+
+#### 6.1. **CRUD**
+
+* Servicio de Ingestion
+* Servicio de Demografia
+* Servicio de Modalidad
+
+#### 6.2. **Event Log**
+
+* Servicio de Anonimizacion
+* Servicio de Metadata
+
+No contamos con Event sourcing actualmente, pero planeamos incluir Debezium para la proxima entrega.
+
+
+
+
+
+
+
+
+
+
+
+
 					
