@@ -103,7 +103,7 @@ Como parte de la entrega realizamos la actualizacion de los servicios desarrolla
 |------------------------|
 | ![temp_image_1740849385646](https://github.com/user-attachments/assets/368150a3-052a-4fee-aa57-bb4a1fe9ce5c) |
 
-### 3. **Diseño de Eventos para Escenarios de Calidad **
+### 3. **Diseño de Eventos para Escenarios de Calidad**
 Para el punto descrito en la rubrica: "_**Sea claro en la definición de los eventos de acuerdo al escenario de calidad que desea satisfacer**_"
 
 #### 3.1 **Tipo de Eventos: Integración vs. Estado**
