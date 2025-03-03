@@ -1,5 +1,5 @@
 # Experimentacion
-
+[Link al Video](https://drive.google.com/file/d/1mpKC-nUAoZR-klJb5jcw2aIju-x7tZVs/view?usp=sharing)
 ## 1. Escenarios de calidad
 
 #### 1.1. Escenarios de  Escalabilidad
@@ -187,6 +187,9 @@ No contamos con Event sourcing actualmente, pero planeamos incluir Debezium para
 Seleccionamos GCP como nuestro proveedor debido a el analisis de costos que realizamos y teniendo en cuenta los creditos asignados como parte del curso.
 
 ![image](https://github.com/user-attachments/assets/92a6a37f-3b18-42e1-a005-e80f288cced6)
+
+
+
 
 
 
