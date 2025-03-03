@@ -134,9 +134,8 @@ Aunque predominan los eventos de integración, también se utilizamos eventos co
 
 #### 3.2. **Tecnología de Serialización**
 
-Nuestra solución actual utiliza JSON (a través de System.Text.Json) para la serialización de eventos. Sin embargo, para mejorar el rendimiento y la evolución del esquema, planeamos migrar a Protobuf para la siguiente entrega.
+Nuestra solución actual utiliza JSON para la serialización de eventos ya para el manejo de esquemas. Estamos usando el versionamiento de eventos de Pulsar.
 
-No contenplamos el uso de Avro debido a que consideramos que incrementa la complejidad de nuestro experimento sin favorecer los atributos de calidad que seleccionamos.
 
 
 ### 4. **Capacidades de Escalado**
