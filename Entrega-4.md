@@ -182,6 +182,13 @@ En nuestra solucion utilizamos los siguientes patrones para almacenamiento:
 
 No contamos con Event sourcing actualmente, pero planeamos incluir Debezium para la proxima entrega.
 
+### 7. **Despliegue en nube publica**
+
+Seleccionamos GCP como nuestro proveedor debido a el analisis de costos que realizamos y teniendo en cuenta los creditos asignados como parte del curso.
+
+![image](https://github.com/user-attachments/assets/92a6a37f-3b18-42e1-a005-e80f288cced6)
+
+
 
 
 
