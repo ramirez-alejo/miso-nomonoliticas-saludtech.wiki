@@ -185,11 +185,31 @@ En nuestra solucion utilizamos los siguientes patrones para almacenamiento:
 
 No contamos con Event sourcing actualmente, pero planeamos incluir Debezium para la proxima entrega.
 
-### 7. **Despliegue en nube publica**
+### 7. **Sagas**
+
+Nuestra solucion implementa dos sagas, una para ingestion y una para consultas, la saga de ingestion implementa transacciones de compensacion, para que en los casoss en lso que se presenten fallas, los servicios relacionados actualicen la informacion y eviten que el sistema termine en un estado inconsistente. Para la saga de consultas, debido a que esta unicamente divide la consultas, no contamos con transacciones de compensacion.
+
+### 8. **BFF Para la integracion con sistemas externos**
+
+El BFF para consultas fue agregado a nuestra solucion para exponer endpoint sincronos con los que pueden interactuar sistemas externos, este API cuenta con dos endpoint, Uno para important y procesar imagenes medicas y otro para consultar el estado de dicho proceso.
+Nuestro BFF se encuentra desacoplado de los demas sercivios y para su integracion utiliza un identificador (CorrelationId) con el que puede consultar el estado del procesamiento y su saga asociada.
+
+
+### 9. **Despliegue en nube publica**
 
 Seleccionamos GCP como nuestro proveedor debido a el analisis de costos que realizamos y teniendo en cuenta los creditos asignados como parte del curso.
 
 ![image](https://github.com/user-attachments/assets/92a6a37f-3b18-42e1-a005-e80f288cced6)
+
+### 10. **Resultados de la experimentacion**
+
+#### **Cuantitativos**
+
+#### **Cualitativos**
+
+### 11. **Mapa de contextos refinado**
+ Nuestro mapa de contextos fue actualizado refinado basado en nuestra implementacion y los resultados de la experimentacion presentados en el punto anterior, este se puede ver en el siguiente archivo del repositorio: [CML To-Be](https://github.com/ramirez-alejo/miso-nomonoliticas-saludtech/blob/master/ContextMapper/src/main/cml/salud-tech_to-be.cml)
+
 
 
 
