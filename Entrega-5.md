@@ -3,8 +3,8 @@
 ## 1. Escenarios de calidad
 
 #### 1.1. Escenarios de  Escalabilidad
-##### 1.1.1. Consultas masivas con filtros específicos de metadata
-| Escenario #: 1 | Escenario de alta disponibilidad durante picos de ingestión con fallos parciales |
+##### 1.1.1. Ingestion masiva asyncrona con consistencia eventual
+| Escenario #: 1 | El sistema procesa de manera asincrona manteniendo consistentancia eventual |
 |----------------|-------------------------------------------------------------------------------------------|
 | Fuente | Alta demanda de ingestión de imágenes médicas durante una emergencia sanitaria, con múltiples proveedores subiendo imágenes simultáneamente y algunos experimentando problemas de conectividad intermitente. |
 | Estímulo | Pico de carga con 500 solicitudes de ingestión por minuto, donde el 15% de las solicitudes fallan en el proceso de anonimización o generación de metadatos debido a problemas de conectividad o calidad de datos. |
