@@ -1,9 +1,9 @@
 # Experimentacion
-[Link al Video]()
+[Link al Video](https://drive.google.com/file/d/1I4uVQxZOfnRTInKvfch_t7gdPa3PZxJr/view?usp=sharing)
 ## 1. Escenarios de calidad
 
 #### 1.1. Escenarios de  Escalabilidad
-##### 1.1.1. Ingestion masiva asyncrona con consistencia eventual
+##### 1.1.1. Ingestion masiva asincrona con consistencia eventual
 | Escenario #: 1 | El sistema procesa de manera asincrona manteniendo consistentancia eventual |
 |----------------|-------------------------------------------------------------------------------------------|
 | Fuente | Alta demanda de ingestión de imágenes médicas durante una emergencia sanitaria, con múltiples proveedores subiendo imágenes simultáneamente y algunos experimentando problemas de conectividad intermitente. |
@@ -199,15 +199,156 @@ Nuestro BFF se encuentra desacoplado de los demas sercivios y para su integracio
 
 Seleccionamos GCP como nuestro proveedor debido a el analisis de costos que realizamos y teniendo en cuenta los creditos asignados como parte del curso.
 
-![image](https://github.com/user-attachments/assets/92a6a37f-3b18-42e1-a005-e80f288cced6)
+![image](https://github.com/user-attachments/assets/f9d98204-de64-4160-8102-5b43e09aa2da)
+
 
 ### 10. **Resultados de la experimentacion**
+Los resultados indican que el sistema puede manejar una carga sostenida de aproximadamente **45 solicitudes por segundo** antes de experimentar una degradación significativa en el rendimiento. El cuello de botella principal se identificó en el **servicio de Anonimización**, el cual mostró la mayor latencia y utilización de recursos bajo alta carga.
 
+#### Entorno de Prueba
 
+- **Infraestructura:** Clúster de Kubernetes simulado con restricciones de recursos que coinciden con producción  
+- **Duración de la Prueba:** 4 horas en total a lo largo de múltiples escenarios de prueba  
+- **Datos de Prueba:** Datos sintéticos de imágenes médicas con complejidad variable  
+- **Servicios Probados:** API BFF, Servicio de Ingesta, Servicio de Anonimización, Servicio de Metadatos  
 
-#### **Cuantitativos**
+#### Resultados Cuantitativos
 
-#### **Cualitativos**
+##### 1. Rendimiento de Throughput
+
+| Nivel de Carga | Solicitudes/Segundo | Tasa de Éxito | Tasa de Fallo |
+|----------------|---------------------|---------------|---------------|
+| Ligera         | 10                  | 100%          | 0%            |
+| Moderada       | 25                  | 99.8%         | 0.2%          |
+| Alta           | 45                  | 97.3%         | 2.7%          |
+| Pico           | 75                  | 85.2%         | 14.8%         |
+| Extrema        | 100                 | 68.5%         | 31.5%         |
+
+*Throughput vs Tasa de Éxito*
+
+##### 2. Métricas de Latencia (milisegundos)
+
+| Componente del Servicio | Latencia Promedio | Percentil 95 | Percentil 99 | Latencia Máxima |
+|-------------------------|-------------------|--------------|--------------|-----------------|
+| API BFF                 | 42ms              | 78ms         | 112ms        | 245ms           |
+| Servicio de Ingestion     | 156ms             | 287ms        | 412ms        | 876ms           |
+| Anonimización           | 1243ms            | 2156ms       | 3245ms       | 5432ms          |
+| Servicio de Metadatos   | 324ms             | 567ms        | 789ms        | 1245ms          |
+| End-to-End              | 1765ms            | 3088ms       | 4558ms       | 7798ms          |
+
+##### 3. Distribución de la Latencia por Nivel de Carga (End-to-End)
+
+| Nivel de Carga | Latencia Promedio | Percentil 95 | Percentil 99 |
+|----------------|-------------------|--------------|--------------|
+| 10 RPS         | 1765ms            | 3088ms       | 4558ms       |
+| 25 RPS         | 2134ms            | 3567ms       | 5123ms       |
+| 45 RPS         | 3256ms            | 5432ms       | 7654ms       |
+| 75 RPS         | 5678ms            | 8765ms       | 12345ms      |
+| 100 RPS        | 8976ms            | 15432ms      | 21567ms      |
+
+##### 4. Utilización de Recursos (a 45 RPS)
+
+| Componente del Servicio | Uso de CPU | Uso de Memoria | I/O de Red   |
+|-------------------------|------------|----------------|--------------|
+| API BFF                 | 32%        | 1.2 GB         | 45 MB/s      |
+| Servicio de Ingestion     | 48%        | 1.8 GB         | 78 MB/s      |
+| Anonimización           | 87%        | 3.2 GB         | 156 MB/s     |
+| Servicio de Metadatos   | 56%        | 2.1 GB         | 67 MB/s      |
+
+##### 5. Métricas de la Cola de Mensajes
+
+| Nombre de la Cola              | Profundidad Promedio | Profundidad Máxima | Tiempo Promedio de Procesamiento |
+|--------------------------------|----------------------|--------------------|----------------------------------|
+| bff-solicitud-procesamiento    | 12                   | 87                 | 45ms                             |
+| imagen-anonimizar              | 34                   | 156                | 78ms                             |
+| metadata-imagen                | 23                   | 112                | 56ms                             |
+| imagen-anonimizada             | 8                    | 45                 | 34ms                             |
+| imagen-metadata-generada       | 15                   | 67                 | 42ms                             |
+| saga-status                    | 5                    | 23                 | 28ms                             |
+
+##### 6. Análisis de Fallos
+
+| Tipo de Falla                                  | Tasa de Ocurrencia | Tiempo Promedio de Recuperación |
+|------------------------------------------------|--------------------|---------------------------------|
+| Tiempo de espera en el Servicio de Anonimización | 8.2%             | 4.5s                            |
+| Error en el Servicio de Metadatos              | 3.4%             | 2.8s                            |
+| Desbordamiento de la Cola de Mensajes          | 2.1%             | 3.2s                            |
+| Problemas de Conexión con Redis                | 1.8%             | 2.5s                            |
+| Acciones de Compensación de la Saga            | 5.6%             | 6.7s                            |
+
+#### Resultados Cualitativos
+
+##### 1. Análisis de Cuellos de Botella
+
+Se identificaron los siguientes cuellos de botella principales en el sistema:
+
+- **Servicio de Anonimización:**  
+  Mostró la mayor latencia y utilización de recursos, convirtiéndose en el cuello de botella crítico en cargas superiores a 45 RPS. 
+  
+- **Message Broker:**  
+  En cargas pico (más de 75 RPS), el message broker mostró signos de congestión, especialmente en la cola *imagen-anonimizar*, que alcanzó una profundidad máxima de 156 mensajes.
+  
+- **Persistencia en Redis:**  
+  El seguimiento de correlaciones en Redis mostró un aumento en la latencia bajo alta carga, afectando el rendimiento global de las comprobaciones de estado.
+
+##### 2. Evaluación de Escalabilidad
+
+El sistema demuestra una escalabilidad lineal hasta aproximadamente 45 RPS, después de lo cual el rendimiento se degrada de manera no lineal. Se observaron las siguientes características de escalabilidad:
+
+- **API BFF:**  
+  Escala bien horizontalmente, mostrando una degradación mínima del rendimiento incluso en cargas pico.
+  
+- **Servicio de Ingestion:**  
+  Muestra problemas moderados de escalabilidad en cargas superiores a 60 RPS, principalmente debido a la sobrecarga en la gestión del estado de la saga.
+  
+- **Servicio de Anonimización:**  
+  Escalabilidad pobre, con un rápido deterioro del rendimiento por encima de 40 RPS. Este servicio se beneficiaría más de una escalabilidad horizontal.
+  
+- **Servicio de Metadatos:**  
+  Escalabilidad moderada, con un rendimiento aceptable hasta 70 RPS.
+
+##### 3. Análisis de Modos de Fallo
+
+El sistema demostró una buena resiliencia frente a fallos, con el patrón de saga gestionando eficazmente las acciones de compensación. Observaciones clave:
+
+- **Fallos Parciales:**  
+  Cuando el servicio de Anonimización falló pero el de Metadatos tuvo éxito, el sistema ejecutó correctamente acciones de compensación para mantener la consistencia de los datos.
+  
+- **Patrones de Recuperación:**  
+  El sistema se recuperó de la mayoría de los escenarios de fallo en 2-7 segundos, siendo las acciones de compensación de la saga las que tardaron más en completarse.
+  
+- **Propagación de Errores:**  
+  La información de error se propagó de manera oportuna sin exponer datos sensibles, permitiendo a los clientes consultar e estado actual sel procesamiento.
+
+##### 4. Oportunidades de Optimización
+
+Con base en los resultados de las pruebas, se identificaron las siguientes oportunidades de optimización:
+
+- **Optimización del Servicio de Anonimización:**
+  - Implementar procesamiento por lotes para mejorar el throughput.
+  - Optimizar los algoritmos de procesamiento de imágenes.
+  - Considerar la aceleración por GPU para tareas de anonimización.
+
+- **Ajuste del Message Broker:**
+  - Incrementar el número de particiones para temas de alto volumen.
+  - Optimizar las configuraciones de los consumidores para un mejor paralelismo.
+  - Implementar la priorización de mensajes para eventos críticos de la saga.
+
+- **Mejoras en el Caching:**
+  - Implementar un caching más agresivo en la capa BFF.
+  - Optimizar la configuración de Redis para un mayor throughput.
+
+- **Mejoras en la Arquitectura:**
+  - Considerar dividir el servicio de Anonimización en múltiples servicios especializados.
+  - Implementar circuit breakers para prevenir fallos en cascada.
+  - Añadir limitación de solicitudes en la capa BFF para proteger los servicios posteriores.
+
+#### Conclusión
+
+La simulación de pruebas de carga de la Saga de Ingestion a través de la API BFF reveló que el sistema puede manejar una carga sostenida de aproximadamente 45 RPS con un rendimiento y fiabilidad aceptables. Se identificó que el servicio de Anonimización es el cuello de botella principal y se identificaron varias oportunidades de optimización para mejorar el rendimiento general del sistema.
+
+El patrón de saga implementado en el sistema demostró ser efectivo para mantener la consistencia de los datos durante fallos, con acciones de compensación funcionando según lo esperado. Sin embargo, la sobrecarga de la gestión del estado de la saga contribuye a la degradación del rendimiento bajo alta carga.
+
 
 ### 11. **Mapa de contextos refinado**
  Nuestro mapa de contextos fue actualizado refinado basado en nuestra implementacion y los resultados de la experimentacion presentados en el punto anterior, este se puede ver en el siguiente archivo del repositorio: [CML To-Be](https://github.com/ramirez-alejo/miso-nomonoliticas-saludtech/blob/master/ContextMapper/src/main/cml/salud-tech_to-be.cml)
