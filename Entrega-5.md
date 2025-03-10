@@ -203,12 +203,18 @@ Seleccionamos GCP como nuestro proveedor debido a el analisis de costos que real
 
 ### 10. **Resultados de la experimentacion**
 
+
+
 #### **Cuantitativos**
 
 #### **Cualitativos**
 
 ### 11. **Mapa de contextos refinado**
  Nuestro mapa de contextos fue actualizado refinado basado en nuestra implementacion y los resultados de la experimentacion presentados en el punto anterior, este se puede ver en el siguiente archivo del repositorio: [CML To-Be](https://github.com/ramirez-alejo/miso-nomonoliticas-saludtech/blob/master/ContextMapper/src/main/cml/salud-tech_to-be.cml)
+
+### 12. **Diagramas Refinados**
+
+[Link a los Diagramas Refinados](https://github.com/ramirez-alejo/miso-nomonoliticas-saludtech/wiki/Diagramas-Refinados)
 
 
 
